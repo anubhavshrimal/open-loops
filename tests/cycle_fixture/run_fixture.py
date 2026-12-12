@@ -706,6 +706,9 @@ def scenario_exploration(args):
     for name in ("experiments-comparator.html", "report.html"):
         path = s.sb.state_path(slug) / name
         s.check(f"the state path has {name}", path.exists() and "<" in path.read_text(), str(path))
+    log = s.sb.notifier_log.read_text() if s.sb.notifier_log.exists() else ""
+    in_review = [line for line in log.splitlines() if " in_review " in line]
+    s.check("the in_review line names the findings report", any("report.html" in line for line in in_review), in_review)
     return s.finish()
 
 
