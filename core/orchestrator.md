@@ -70,7 +70,7 @@ For each `ol-<slug>` Worker, branch on its status:
     - If a PR was opened (draft or ready, any state short of approved or merged) → In Review. Step 5 then monitors it for Review comments, Checks and approval.
     - If no PR was opened (for example an Exploration Spec that produced only a report, or a Build Spec that needed no code change) → also In Review. The Owner still needs to look at the output.
     - Only put it in Done if there is nothing left for a human to review (rare at this step; Step 5 normally moves Tasks to Done after approval). This check applies ONLY to the Worker you are closing now. Never re-evaluate or move a Task that is already Done at the start of the Cycle; that state is final until the Owner moves it.
-  - Send `in_review` (or `done`): "✅ Done: **<task name>** (`ol-<slug>`). PR: <PR reference if any>. Notes: <workspace>/.openloops/<slug>/implementation-notes.html"
+  - Send `in_review` (or `done`). Build the message from the Worker's latest Tracker comment and the final summary in its `implementation-notes.html`: "✅ Done: **<task name>** (`ol-<slug>`). <one or two lines on what the Worker built or, for an Exploration Spec, what it found>. PR: <PR reference if any>. Report: <the report path from the Worker's Tracker comment, if any>. Notes: <workspace>/.openloops/<slug>/implementation-notes.html". Leave out a field that has nothing.
   - In `state.json`, set the record's `status` to `in_review` (or remove the record if the Task is Done) and remove its Runtime ids.
 - If the Worker reported BLOCKED (its output or its Tracker comment says it hit a blocker that only the Owner can clear), or it `exited` with no result:
   - Stop the Worker with the Runtime.
